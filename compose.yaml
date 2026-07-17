@@ -1,0 +1,23 @@
+services:
+  bot:
+    build:
+      context: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/bot.sqlite3
+    volumes:
+      - bot_data:/app/data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 15s
+
+volumes:
+  bot_data:

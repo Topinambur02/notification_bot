@@ -1,0 +1,16 @@
+[project]
+name = "notification-bot"
+version = "0.1.0"
+description = "Telegram bot that reports DNS A-record changes"
+readme = "README.md"
+requires-python = ">=3.10,<4.0"
+dependencies = [
+    "aiogram>=3.20,<4.0",
+    "aiosqlite>=0.20,<1.0",
+    "dnspython>=2.7,<3.0",
+    "python-dotenv>=1.0,<2.0",
+]
+
+[tool.uv]
+package = false
+
